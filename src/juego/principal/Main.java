@@ -1,20 +1,27 @@
 import juego.modelo.Guerrero;
+import juego.modelo.Mago;
 import juego.modelo.Objeto;
 import juego.modelo.Personaje;
 
 public class Main{
     public static void main(String[] args){
-        System.out.println("hi");
+        Guerrero thor = new Guerrero("thor", 25);
+        Mago merlin = new Mago("Merlin",10);
+
+        thor.atacar(merlin);
+        System.out.println(merlin.getSalud());
+
+        merlin.atacar(thor);
+        System.out.println(merlin.getMana());
+
+        thor.atacar(merlin);
+        System.out.println("[Válido] Guerrero fuerza 20 ataca -> Esperado: 60 | Obtenido: " + merlin.getSalud());
+
         try {
-            Personaje p1 = new Guerrero("isahel",50);
-            Objeto ob1 = new Objeto("Pala");
-            Objeto ob2 = new Objeto("Martillo");
-
-            p1.agregarAlInventario(ob1);
-            p1.agregarAlInventario(ob2);
-        } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
+            merlin.atacar(thor); merlin.atacar(thor); merlin.atacar(thor); merlin.atacar(thor);
+            System.out.println("[Inválido] 4º hechizo sin maná -> Esperado: excepción | Obtenido: no lanzó");
+        } catch (IllegalStateException e) {
+            System.out.println("[Inválido] 4º hechizo sin maná -> Esperado: excepción | Obtenido: " + e.getMessage());
         }
-
     }
 }

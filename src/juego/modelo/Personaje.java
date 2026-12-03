@@ -3,18 +3,18 @@ package juego.modelo;
 import java.util.List;
 
 public abstract class Personaje {
-    protected String nombre;
-    protected int salud;
-    protected int danio;
-    protected boolean derrotado;
+    public static final int VIDA_MAXIMA = 100;
+    public static final int VIDA_MINIMA = 0;
+    private int salud;
+    private String nombre;
     private Inventario inventario;
-    private static final int VIDA_MAXIMA = 100;
 
     public Personaje(String nombre) {
-        setNombre(nombre);
+        if(nombre == null || nombre.isBlank()){
+            throw new IllegalArgumentException("Nombre vacio");
+        }
+        this.nombre = nombre;
         this.salud = 100;
-        this.derrotado = false;
-        inventario = new Inventario();
     }
 
     public String getNombre() {
@@ -25,19 +25,29 @@ public abstract class Personaje {
         return salud;
     }
 
-    private void setNombre(String nombre) {
-        if(nombre == null || nombre.isBlank()){
-            throw new IllegalArgumentException ("El nombre no puede estar vacio");
-        }
-        this.nombre = nombre;
+
+    public boolean estaDerrotado(){
+        return salud == VIDA_MINIMA;
     }
 
-    private void curar(int salud){
-        if(salud < 0 || salud > 100){
-            throw new IllegalArgumentException("La vida no puede ser igual menor a 0 o mayor a 100");
+    public void recibirVida(int salud){
+        if(salud < 0){
+            throw new IllegalArgumentException("Valor negativo");
         }
         this.salud = Math.min(this.salud + salud, VIDA_MAXIMA);
     }
+
+    public void recibirDaño(int cantidad){
+        if (cantidad < 0){
+            throw new IllegalArgumentException("Valor negativo");
+        }
+        this.salud = Math.max(salud - cantidad, VIDA_MINIMA);
+    }
+
+    public void puedeAtacar(){
+        if(estaDerrotado()) throw new IllegalStateException(nombre + "está derrotado");
+    }
+
 
     public List<Objeto> getInventario(){
         return inventario.getObjetos();
@@ -48,5 +58,5 @@ public abstract class Personaje {
     }
 
     public abstract void atacar(Personaje personaje);
-    public abstract void calcularDanio();
+    public abstract int calcularDanio();
 }
